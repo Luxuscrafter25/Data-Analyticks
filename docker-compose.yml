@@ -1,0 +1,12 @@
+services:
+  analytics:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: change-this-before-deploying
+      SEED_DEMO_DATA: "true"
+    volumes:
+      - analytics_data:/app/instance
+volumes:
+  analytics_data:
