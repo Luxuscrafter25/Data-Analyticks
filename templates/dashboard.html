@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Northstar | Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/app.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand"><b>N</b><span>northstar<span class="muted"> / analytics</span></span></div>
+        <p class="nav-caption">WORKSPACE</p><a class="selected" href="/">▦ &nbsp; Overview</a><a href="#transactions">▤
+            &nbsp; Transactions</a>
+        <div class="side-bottom"><span class="pulse"></span> API operational</div>
+    </aside>
+    <main>
+        <header>
+            <div>
+                <p class="crumb">WORKSPACE / OVERVIEW</p>
+                <h1>Good work starts with good data.</h1>
+                <p class="sub">A clear view of your sales performance.</p>
+            </div>
+            <div class="header-actions"><select id="language">
+                    <option value="en">English</option>
+                    <option value="de">Deutsch</option>
+                </select><button id="addOpen" class="button">＋ Add transaction</button></div>
+        </header>
+        <section class="metric-grid">
+            <article class="metric"><label data-i18n="revenue">Total revenue</label><strong
+                    id="revenue">—</strong><small>EUR · all time</small></article>
+            <article class="metric"><label data-i18n="orders">Orders</label><strong
+                    id="orders">—</strong><small>Recorded transactions</small></article>
+            <article class="metric"><label data-i18n="units">Units sold</label><strong
+                    id="units">—</strong><small>Across all products</small></article>
+            <article class="metric"><label data-i18n="average">Average order value</label><strong
+                    id="average">—</strong><small>Revenue per order</small></article>
+        </section>
+        <section class="grid-two">
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 data-i18n="trend">Revenue trend</h2>
+                        <p>Monthly performance</p>
+                    </div><span class="tag">MONTHLY</span>
+                </div>
+                <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+            </article>
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 data-i18n="mix">Revenue by category</h2>
+                        <p>Contribution to total revenue</p>
+                    </div><span class="tag">MIX</span>
+                </div>
+                <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+            </article>
+        </section>
+        <section class="panel table-panel" id="transactions">
+            <div class="panel-head">
+                <div>
+                    <h2 data-i18n="transactions">Transactions</h2>
+                    <p>Search, review and manage sales records</p>
+                </div><input id="search" class="search" placeholder="Search product or order…">
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ORDER</th>
+                            <th>DATE</th>
+                            <th>PRODUCT</th>
+                            <th>CATEGORY</th>
+                            <th>REGION</th>
+                            <th>UNITS</th>
+                            <th>REVENUE</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesRows"></tbody>
+                </table>
+            </div>
+            <div class="pagination"><span id="pageInfo"></span>
+                <div><button id="prev">Previous</button><button id="next">Next</button></div>
+            </div>
+        </section>
+        <footer>Northstar Analytics <span>Built with Flask · SQLAlchemy · SQLite · Chart.js</span></footer>
+    </main>
+    <div class="modal-layer" id="modal" hidden>
+        <form id="saleForm" class="modal">
+            <div class="modal-top">
+                <div>
+                    <p class="crumb">NEW RECORD</p>
+                    <h2>Add transaction</h2>
+                </div><button type="button" id="addClose" class="close">×</button>
+            </div>
+            <div class="form-grid"><label>Order date<input name="order_date" type="date" required></label><label>Order
+                    number<input name="order_number" placeholder="Auto-generated if empty"></label><label
+                    class="wide">Product<input name="product" required
+                        placeholder="e.g. Laptop Pro"></label><label>Category<input name="category"
+                        placeholder="Computers"></label><label>Region<input name="region" required
+                        placeholder="North"></label><label>Country<input name="country"
+                        value="Germany"></label><label>Channel<select name="channel">
+                        <option>Online</option>
+                        <option>Retail</option>
+                        <option>Partner</option>
+                    </select></label><label>Customer type<select name="customer_type">
+                        <option>New</option>
+                        <option>Returning</option>
+                    </select></label><label>Quantity<input name="quantity" type="number" min="1" value="1"
+                        required></label><label>Unit price (€)<input name="unit_price" type="number" min="0" step=".01"
+                        required></label></div>
+            <p id="formError" class="error"></p><button class="button full">Save transaction</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static',filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>
