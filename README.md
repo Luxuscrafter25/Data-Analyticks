@@ -1,42 +1,36 @@
 # Data Analytics
 
-This repository contains my work and experiments with data analytics. I'm using it to improve my skills in working with data, Python, and different analytical tools.
+A small sales-analysis project built with Python and Pandas. It uses a generated sample dataset so the analysis can be run without access to private or customer data.
 
-## What this project is about
+## What's included
 
-The main focus is learning how to work with datasets, clean and organize data, find patterns, and present results in a clear way.
+- `data/sales_data.csv` — 500 synthetic sales records
+- `scripts/analyze_sales.py` — data checks, summary tables and charts
+- `reports/` — generated CSV summaries (created when the script runs)
+- `visualizations/` — generated charts (created when the script runs)
 
-## Tools & Technologies
+## Run it
 
-Depending on the project, I work with:
+Python 3.9+ is recommended.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- SQL
-- Jupyter Notebook
+```bash
+pip install -r requirements.txt
+python scripts/analyze_sales.py
+```
 
-## What I'm working on
+The script reads `data/sales_data.csv`, prints a short overview and writes the summaries and charts to the folders above.
 
-- Working with different datasets
-- Cleaning and preparing data
-- Exploring data and finding trends
-- Creating charts and visualizations
-- Practicing Python and SQL
-- Improving my analysis and coding skills
+## Dataset
 
-## Project Structure
+The dataset is fictional and was created for practice. It contains order dates, regions, products, quantities, unit prices, revenue and customer type. It does not represent a real company or actual customer transactions.
 
-The repository is organized into folders for datasets, scripts, notebooks, and analysis results as the project grows.
+## Questions to explore
 
-## About me
+- Which products generate the most revenue?
+- Which regions have the highest sales?
+- How does revenue change over time?
+- Do returning customers account for a larger share of orders?
 
-I'm interested in data analytics and enjoy learning new tools by working on practical projects. This repository is a place where I collect my work, track my progress, and try out new ideas.
+## Notes
 
-Feel free to explore the repository!
-
----
-
-GitHub: [@Luxuscrafter25](https://github.com/Luxuscrafter25)
+This is a learning project and can be extended with additional datasets, SQL queries or dashboard work.
