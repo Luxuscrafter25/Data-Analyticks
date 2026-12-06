@@ -1,0 +1,7 @@
+order_date,product,category,region,country,quantity,unit_price,customer_type,channel
+2025-01-05,Laptop Pro,Computers,North,Germany,2,1299,Returning,Online
+2025-01-12,Monitor 27,Displays,West,Germany,3,329,New,Retail
+2025-02-03,Mechanical Keyboard,Accessories,South,Germany,5,109,Returning,Online
+2025-02-18,Noise Cancelling Headphones,Audio,East,Germany,2,189,New,Partner
+2025-03-02,Laptop Pro,Computers,West,Germany,1,1320,Returning,Online
+2025-03-14,Wireless Mouse,Accessories,North,Germany,8,49,New,Retail
